@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Anasayfa - MAC Adresi Sistemi</title>
+  <link rel="stylesheet" href="anasayfa.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:400,800" />
+</head>
+<body class="fade-in">
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-logo">
+      <a href="anasayfa.html">Mac Adresi Sistemi</a>
+    </div>
+    <ul class="navbar-menu">
+      <li><a href="profil.html">Profil</a></li>
+      <li><a href="#" id="theme-toggle">🌓</a></li>
+      <li><a href="#" id="logout-link">Çıkış</a></li>
+    </ul>
+    <div class="navbar-toggle" id="mobile-menu">&#9776;</div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>Hoş Geldin, <span id="kullanici-adi">Kullanıcı</span>!</h1>
+    <p>MAC adresi takip sistemine başarıyla giriş yaptınız.</p>
+    <p class="login-info">Son giriş: <span id="son-giris">-</span></p>
+  </section>
+
+  <!-- Ana seçenekler -->
+  <section class="main-options">
+    <div class="option-card" onclick="location.href='dashboard.html'">
+      <div class="icon">📊</div>
+      <h3>Dashboard</h3>
+      <p>Cihaz durumlarını izleyin.</p>
+    </div>
+    <div class="option-card" onclick="location.href='cihaz-listele.html'">
+      <div class="icon">💻</div>
+      <h3>Cihazlarım</h3>
+      <p>Kayıtlı cihazları yönetin.</p>
+    </div>
+    <div class="option-card" onclick="location.href='profil.html'">
+      <div class="icon">👤</div>
+      <h3>Profil</h3>
+      <p>Bilgilerinizi düzenleyin.</p>
+    </div>
+  </section>
+
+  <!-- Ekstra Kartlar -->
+  <section class="extra-cards">
+    <div class="info-card">
+      <h3>🔐 Son Giriş Bilgisi</h3>
+      <p><strong>IP:</strong> 192.168.1.10</p>
+      <p><strong>Tarih:</strong> 30.07.2025 09:05:22</p>
+    </div>
+
+    <div class="status-card">
+      <h3>💻 Sunucu Durumu</h3>
+      <p>🟢 Tüm sistemler aktif</p>
+    </div>
+
+    <div class="device-summary">
+      <h3>🛆 Cihaz Özeti</h3>
+      <ul>
+        <li>💻 Bilgisayar: 3</li>
+        <li>📱 Telefon: 5</li>
+        <li>🌐 Modem/Router: 2</li>
+      </ul>
+    </div>
+
+    <div class="device-table">
+      <h3>📌 Son Eklenen Cihazlar</h3>
+      <table id="cihaz-tablosu">
+        <tr><th>Ad</th><th>MAC</th><th>Tarih</th></tr>
+        <!-- JS ile eklenecek -->
+      </table>
+    </div>
+
+    <div class="alert-box">
+      <h3>🔔 Bildirimler</h3>
+      <ul>
+        <li>⚠️ Bazı cihazlar 7 güdür çevrimdışı.</li>
+        <li>📌 Profil sayfan eksik bilgileri içeriyor.</li>
+      </ul>
+    </div>
+
+    <div class="notes-box">
+      <h3>📝 Hatırlatmalar</h3>
+      <ul>
+        <li>Ofis modem kontrolü</li>
+        <li>Cihaz isimlerini güncelle</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2025 Mac Adresi Sistemi. Tüm hakları saklıdır.</p>
+  </footer>
+
+  <!-- JS -->
+  <script>
+    // API tabanı (gerekirse değiştir)
+    window.API_BASE = 'http://localhost:3000';
+  </script>
+
+  <!-- Sayfa scripti -->
+  <script type="module" src="anasayfa.js"></script>
+
+  <!-- auth helper'ları kullanan küçük inline modül -->
+  <script type="module">
+    import { requireAuth, getRole, logout } from './auth.js';
+
+    // Token yoksa login sayfasına yönlendir
+    requireAuth();
+
+    // (opsiyonel) rol bazlı log
+    console.log('role:', getRole());
+
+    // Çıkış
+    document.getElementById('logout-link')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      logout();
+    });
+  </script>
+</body>
+</html>

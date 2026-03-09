@@ -1,0 +1,331 @@
+
+@import url('https://fonts.googleapis.com/css?family=Montserrat:400,800');
+
+body {
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  background: #f3f4f6;
+  color: #1e293b;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* 🌙 DARK MODE */
+body.dark-mode {
+  background: #0f172a;
+  color: #f1f5f9;
+}
+
+body.dark-mode .content-container {
+  background: #1e293b;
+  color: #f1f5f9;
+}
+
+body.dark-mode h2 {
+  color: #f1f5f9;
+}
+
+body.dark-mode .top-actions input {
+  background: #334155;
+  color: #f1f5f9;
+}
+
+body.dark-mode .top-actions input:focus {
+  background: #1e293b;
+  box-shadow: 0 0 0 2px #60a5fa66;
+}
+
+body.dark-mode .modern-table thead {
+  background: #0f172a;
+}
+
+body.dark-mode .modern-table tbody tr:hover {
+  background: #1e293b;
+}
+
+body.dark-mode .info-box {
+  background: #fef08a;
+  border-left-color: #eab308;
+  color: #78350f;
+}
+
+body.dark-mode #no-result {
+  color: #cbd5e1;
+}
+
+body.dark-mode .delete-btn {
+  background: #dc2626;
+}
+
+body.dark-mode .delete-btn:hover {
+  background: #b91c1c;
+}
+
+/* Navbar */
+.navbar {
+  background: #1e293b;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 32px;
+  height: 64px;
+  color: #fff;
+  box-shadow: 0 2px 8px #00000020;
+}
+
+.navbar-logo {
+  font-weight: bold;
+  font-size: 20px;
+  color: #fff;
+  text-decoration: none;
+  transition: transform 0.3s ease;
+}
+.navbar-logo:hover {
+  transform: scale(1.05);
+}
+
+.navbar-menu {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar-menu li a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 15px;
+  position: relative;
+}
+
+.navbar-menu li a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background-color: #34d399;
+  transition: width 0.3s ease;
+}
+
+.navbar-menu li a:hover::after {
+  width: 100%;
+}
+
+.navbar-toggle {
+  display: none;
+  font-size: 26px;
+  cursor: pointer;
+  color: #fff;
+}
+
+/* Ana içerik */
+.content-container {
+  max-width: 960px;
+  margin: 50px auto;
+  background: #fff;
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 8px 30px #00000014;
+  animation: slideUp 0.7s ease;
+}
+
+/* Başlık */
+h2 {
+  text-align: center;
+  color: #1e293b;
+  font-size: 26px;
+  margin-bottom: 24px;
+}
+h2.glow {
+  text-shadow: 0 0 8px #cbd5e1, 0 0 2px #0f172a;
+}
+
+/* Arama ve Buton */
+.top-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.top-actions input {
+  flex: 1;
+  padding: 12px 16px;
+  font-size: 15px;
+  border-radius: 10px;
+  border: none;
+  background: #f1f5f9;
+  outline: none;
+  transition: box-shadow 0.2s ease, background 0.3s ease;
+}
+.top-actions input:focus {
+  background: #fff;
+  box-shadow: 0 0 0 2px #60a5fa66;
+}
+#add-device-btn {
+  background: linear-gradient(to right, #4ade80, #22c55e);
+  border: none;
+  padding: 12px 20px;
+  border-radius: 30px;
+  color: white;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.3s ease;
+}
+#add-device-btn:hover {
+  transform: scale(1.06);
+  box-shadow: 0 4px 18px #22c55e88;
+}
+
+/* Tablo */
+.device-table {
+  overflow-x: auto;
+  margin-top: 16px;
+}
+.modern-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.modern-table thead {
+  background: #1e293b;
+  color: white;
+}
+.modern-table th,
+.modern-table td {
+  padding: 14px;
+  text-align: center;
+}
+.modern-table tbody tr {
+  border-bottom: 1px solid #e2e8f0;
+  transition: background 0.2s, transform 0.2s;
+}
+.modern-table tbody tr:hover {
+  background: #f9fafb;
+  transform: scale(1.01);
+}
+
+/* Durum Etiketleri */
+.status-online {
+  color: #16a34a;
+  font-weight: bold;
+}
+.status-offline {
+  color: #dc2626;
+  font-weight: bold;
+}
+
+/* Sil Butonu */
+.delete-btn {
+  background: #dc2626;
+  border: none;
+  color: #fff;
+  padding: 8px 16px;
+  font-size: 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.delete-btn:hover {
+  background: #b91c1c;
+  transform: scale(1.05);
+}
+
+/* Sonuç bulunamadı mesajı */
+#no-result {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 15px;
+  color: #64748b;
+  animation: fadeIn 0.6s ease;
+}
+
+/* Bilgi Kutusu */
+.info-box {
+  margin-top: 24px;
+  background: #fef3c7;
+  padding: 16px;
+  border-left: 5px solid #facc15;
+  border-radius: 10px;
+  color: #92400e;
+  font-size: 15px;
+  animation: fadeIn 1.2s ease;
+}
+.info-box.flicker {
+  animation: flicker 3s infinite alternate;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 24px 12px;
+  color: #64748b;
+  font-size: 14px;
+  margin-top: 50px;
+}
+
+/* Fade Animasyonlar */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(50px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes flicker {
+  0% { opacity: 1; }
+  50% { opacity: 0.9; }
+  100% { opacity: 1; }
+}
+@keyframes fadeOutRow {
+  from { opacity: 1; height: auto; }
+  to { opacity: 0; height: 0; padding: 0; margin: 0; }
+}
+.fade-in-row {
+  animation: fadeIn 0.5s ease;
+}
+.fade-out {
+  animation: fadeOutRow 0.4s ease forwards;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .navbar-menu {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    right: 0;
+    top: 64px;
+    background: #1e293b;
+    width: 180px;
+    z-index: 10;
+    padding: 12px;
+    box-shadow: 0 2px 8px #00000044;
+  }
+  .navbar-menu.active {
+    display: flex;
+  }
+  .navbar-toggle {
+    display: block;
+  }
+  .top-actions {
+    flex-direction: column;
+  }
+  #add-device-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .content-container {
+    padding: 20px 16px;
+    margin: 20px;
+  }
+}

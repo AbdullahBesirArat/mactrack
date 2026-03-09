@@ -1,0 +1,283 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  background: linear-gradient(145deg, #f3f4f6, #e2e8f0);
+  color: #1e293b;
+  transition: background 0.4s ease, color 0.4s ease;
+  animation: fadeInPage 0.8s ease;
+}
+
+/* Dark Mode */
+body.dark-mode {
+  background: linear-gradient(145deg, #0f172a, #1e293b);
+  color: #e2e8f0;
+}
+body.dark-mode .add-box {
+  background: #1e293b;
+  color: #e2e8f0;
+}
+body.dark-mode form input {
+  background: #334155;
+  color: #e2e8f0;
+}
+body.dark-mode form input:focus {
+  background: #475569;
+  outline: 2px solid #4ade80;
+}
+body.dark-mode form button {
+  background: #4ade80;
+  box-shadow: 0 4px 12px #4ade8080;
+  color: #0f172a;
+}
+body.dark-mode form button:hover {
+  background: #22c55e;
+}
+body.dark-mode .navbar {
+  background: #0f172a;
+}
+body.dark-mode .navbar-menu {
+  background: #1e293b;
+}
+body.dark-mode .navbar-menu li a {
+  color: #e2e8f0;
+}
+body.dark-mode .add-box .subtitle {
+  color: #cbd5e1;
+}
+body.dark-mode #message {
+  color: #facc15;
+}
+body.dark-mode footer {
+  color: #cbd5e1;
+}
+
+/* Sayfa Açılış Animasyonu */
+@keyframes fadeInPage {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Animasyonlar */
+.fade-in-scale {
+  animation: fadeInScale 0.6s ease forwards;
+}
+@keyframes fadeInScale {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* NAVBAR */
+.navbar {
+  background: #1e293b;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 64px;
+  padding: 0 32px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  animation: slideFromTop 0.6s ease;
+}
+@keyframes slideFromTop {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.navbar-logo a {
+  color: white;
+  font-weight: bold;
+  font-size: 20px;
+  text-decoration: none;
+  transition: transform 0.3s ease;
+}
+.navbar-logo a:hover {
+  transform: scale(1.05);
+}
+
+.navbar-menu {
+  list-style: none;
+  display: flex;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar-menu li a {
+  color: white;
+  text-decoration: none;
+  font-size: 15px;
+  transition: color 0.3s ease;
+  position: relative;
+}
+.navbar-menu li a::after {
+  content: '';
+  display: block;
+  width: 0;
+  height: 2px;
+  background: #00cec9;
+  transition: width 0.3s;
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+}
+.navbar-menu li a:hover::after {
+  width: 100%;
+}
+
+.navbar-toggle {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: white;
+}
+
+/* KUTU YAPI */
+.add-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 64px);
+  padding: 32px 16px;
+}
+
+.add-box {
+  background: #ffffff;
+  padding: 48px 36px;
+  border-radius: 24px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  transform-origin: center;
+  transition: transform 0.3s ease;
+  animation: fadeInScale 0.7s ease;
+}
+
+.add-box:hover {
+  transform: scale(1.015);
+}
+
+.add-box h2 {
+  font-size: 26px;
+  margin-bottom: 8px;
+  animation: fadeInScale 0.6s ease;
+}
+
+.add-box .subtitle {
+  font-size: 14px;
+  color: #64748b;
+  margin-bottom: 24px;
+  animation: fadeInScale 0.7s ease;
+}
+
+/* FORM */
+form label {
+  display: block;
+  text-align: left;
+  margin-top: 16px;
+  font-weight: 600;
+  font-size: 14px;
+  animation: fadeInScale 0.6s ease;
+}
+
+form input {
+  width: 100%;
+  padding: 12px 14px;
+  margin-top: 8px;
+  border: none;
+  background: #e5e7eb;
+  border-radius: 10px;
+  font-size: 15px;
+  transition: background 0.3s ease, transform 0.2s ease;
+  animation: fadeInScale 0.7s ease;
+}
+
+form input:focus {
+  background: #f8fafc;
+  outline: 2px solid #22c55e;
+  transform: scale(1.01);
+}
+
+/* BUTON */
+form button {
+  width: 100%;
+  margin-top: 26px;
+  padding: 12px;
+  background: #22c55e;
+  color: white;
+  border: none;
+  border-radius: 32px;
+  font-size: 15px;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px #22c55e3a;
+  transition: background 0.2s, transform 0.2s;
+  animation: fadeInScale 0.8s ease;
+}
+
+form button:hover {
+  background: #16a34a;
+  transform: translateY(-2px);
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  font-size: 14px;
+  padding: 12px 0;
+  color: #1e293b;
+}
+
+/* Mesaj alanı */
+#message {
+  margin-top: 16px;
+  min-height: 22px;
+  font-size: 14px;
+  transition: color 0.3s ease;
+  animation: fadeInScale 0.8s ease;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .navbar-menu {
+    display: none;
+    flex-direction: column;
+    background: #1e293b;
+    position: absolute;
+    top: 64px;
+    right: 0;
+    width: 180px;
+    padding: 16px;
+  }
+  .navbar-menu.active {
+    display: flex;
+  }
+  .navbar-toggle {
+    display: block;
+  }
+}

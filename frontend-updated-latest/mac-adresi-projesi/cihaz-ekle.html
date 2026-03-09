@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Cihaz Ekle - MAC Adresi Sistemi</title>
+  <link rel="stylesheet" href="cihaz-ekle.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:400,800&display=swap">
+</head>
+<body class="fade-in">
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-logo">
+      <a href="anasayfa.html">Mac Adresi Sistemi</a>
+    </div>
+    <ul class="navbar-menu">
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="cihaz-ekle.html">Cihaz Ekle</a></li>
+      <li><a href="cihaz-listele.html">Cihazlarım</a></li>
+      <li><a href="#" id="logout-link">Çıkış</a></li>
+    </ul>
+    <div class="navbar-toggle" id="mobile-menu">&#9776;</div>
+  </nav>
+
+  <!-- Ana içerik -->
+  <main class="add-wrapper">
+    <div class="add-box">
+      <h2>Yeni Cihaz Ekle</h2>
+      <p class="subtitle">MQTT üzerinden gelen MAC adresi ile cihaz ekleyin.</p>
+      <form id="add-device-form">
+        <label for="device-name">Cihaz Adı</label>
+        <input type="text" id="device-name" placeholder="Örn: Ofis Laptop" required>
+
+        <label for="mac-address">MAC Adresi</label>
+        <input type="text" id="mac-address" placeholder="MQTT ile otomatik alınır" required readonly>
+
+        <button type="submit"><i class="fas fa-plus"></i> Cihazı Ekle</button>
+        <p id="message"></p>
+      </form>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2025 Mac Adresi Sistemi. Tüm hakları saklıdır.</p>
+  </footer>
+
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+  <script src="cihaz-ekle.js"></script>
+  <script type="module">
+  import { requireAuth, getRole, logout } from './auth.js';
+  requireAuth(); // token yoksa login-register.html'e yollar
+
+  // (opsiyonel) rol bazlı UI
+  console.log('role:', getRole());
+
+  // logout butonu varsa:
+  document.getElementById('btnLogout')?.addEventListener('click', logout);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cihaz Detayı — MACTrack</title>
+  <link rel="stylesheet" href="theme.css" />
+  <script src="api-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div id="app">
+  <div id="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+        <a href="cihaz-listele.html" class="btn btn-secondary btn-sm">← Geri</a>
+        <span class="topbar-title" id="topbar-mac">Cihaz Detayı</span>
+      </div>
+      <div class="topbar-right">
+        <div class="user-chip" onclick="location.href='profil.html'">
+          <div class="user-avatar" id="top-avatar">U</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="page">
+      <!-- Device info card -->
+      <div class="detail-hero fade-up">
+        <div class="detail-icon" id="detail-icon">📡</div>
+        <div class="detail-info">
+          <div class="detail-mac" id="detail-mac">—</div>
+          <div class="detail-meta">
+            <span id="detail-gw">—</span>
+            <span id="detail-status-badge"></span>
+          </div>
+        </div>
+        <div class="detail-times">
+          <div class="detail-time-item">
+            <span class="detail-time-label">Kayıt</span>
+            <span class="detail-time-val" id="detail-created">—</span>
+          </div>
+          <div class="detail-time-item">
+            <span class="detail-time-label">Son Görülme</span>
+            <span class="detail-time-val" id="detail-lastseen">—</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-grid">
+        <!-- Data history chart -->
+        <div class="card fade-up fade-up-1">
+          <div class="card-title"><span class="dot"></span>Veri Geçmişi (Son 50)
+            <select class="filter-select" id="chart-field" style="margin-left:auto;font-size:0.8rem;padding:4px 8px"></select>
+          </div>
+          <div style="height:220px">
+            <canvas id="historyChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Raw data table -->
+        <div class="card fade-up fade-up-2">
+          <div class="card-title"><span class="dot"></span>Son Kayıtlar
+            <button class="btn btn-secondary btn-sm" id="reload-data" style="margin-left:auto">🔄</button>
+          </div>
+          <div class="table-wrap" style="border:none;border-radius:0">
+            <table>
+              <thead><tr><th>Zaman</th><th>Payload</th></tr></thead>
+              <tbody id="data-tbody">
+                <tr><td colspan="2"><div class="loading-state"><div class="spinner"></div></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.detail-hero {
+  background:var(--bg-card); border:1px solid var(--border);
+  border-radius:var(--r-xl); padding:24px 28px;
+  display:flex; align-items:center; gap:20px; margin-bottom:20px;
+  flex-wrap:wrap;
+}
+.detail-icon { font-size:40px; }
+.detail-info { flex:1; }
+.detail-mac  { font-family:var(--font-mono); font-size:1.5rem; font-weight:700; color:var(--accent); letter-spacing:0.04em; }
+.detail-meta { display:flex; align-items:center; gap:10px; margin-top:6px; color:var(--text-2); font-size:0.9rem; }
+.detail-times { display:flex; gap:24px; flex-wrap:wrap; }
+.detail-time-item { display:flex; flex-direction:column; gap:2px; }
+.detail-time-label { font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-3); font-family:var(--font-display); font-weight:600; }
+.detail-time-val   { font-size:0.85rem; color:var(--text-1); font-weight:500; }
+
+.detail-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+@media(max-width:900px){ .detail-grid { grid-template-columns:1fr; } }
+
+.payload-cell { font-family:var(--font-mono); font-size:0.78rem; color:var(--text-2); max-width:260px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+</style>
+
+<script type="module">
+  import { requireAuth } from './auth.js';
+  import { initSidebar, toggleSidebar } from './sidebar.js';
+
+  requireAuth();
+  initSidebar();
+  window.toggleSidebar = toggleSidebar;
+
+  const u = localStorage.getItem('username') || 'U';
+  document.getElementById('top-avatar').textContent = u.charAt(0).toUpperCase();
+
+  const API   = (window.API_BASE || localStorage.getItem('API_BASE') || 'http://localhost:3000').replace(/\/$/, '');
+  const token = localStorage.getItem('token');
+  const id    = new URLSearchParams(location.search).get('id');
+
+  if (!id) location.href = 'cihaz-listele.html';
+
+  let historyChart = null;
+  let dataHistory  = [];
+
+  async function loadDevice() {
+    try {
+      const res = await fetch(`${API}/api/devices/${id}`, { headers:{ Authorization:`Bearer ${token}` } });
+      if (!res.ok) { location.href='cihaz-listele.html'; return; }
+      const d = await res.json();
+
+      document.getElementById('topbar-mac').textContent = d.mac || 'Detay';
+      document.getElementById('detail-mac').textContent = d.mac || '—';
+      document.getElementById('detail-gw').textContent  = d.gateway_id ? `Gateway: ${d.gateway_id}` : 'Gateway bilinmiyor';
+      document.getElementById('detail-created').textContent  = d.created_at  ? fmt(d.created_at)  : '—';
+      document.getElementById('detail-lastseen').textContent = d.last_seen   ? fmt(d.last_seen)   : '—';
+
+      const isOk = ['aktif','online','active'].includes((d.status||'').toLowerCase());
+      document.getElementById('detail-status-badge').outerHTML =
+        `<span id="detail-status-badge" class="badge ${isOk?'badge-aktif':'badge-offline'}">${d.status||'—'}</span>`;
+      document.getElementById('detail-icon').textContent = isOk ? '🟢' : '🔴';
+    } catch(e) { console.error(e); }
+  }
+
+  async function loadData() {
+    const tbody = document.getElementById('data-tbody');
+    tbody.innerHTML = `<tr><td colspan="2"><div class="loading-state"><div class="spinner"></div></div></td></tr>`;
+    try {
+      const res = await fetch(`${API}/api/devices/${id}/data?limit=50`, { headers:{ Authorization:`Bearer ${token}` } });
+      if (!res.ok) throw new Error();
+      dataHistory = await res.json();
+      renderDataTable();
+      detectFields();
+      renderChart(document.getElementById('chart-field').value);
+    } catch {
+      tbody.innerHTML = `<tr><td colspan="2"><div class="empty-state"><h3>Veri bulunamadı</h3><p>Bu cihaza henüz MQTT verisi gelmedi.</p></div></td></tr>`;
+    }
+  }
+
+  function renderDataTable() {
+    const tbody = document.getElementById('data-tbody');
+    if (!dataHistory.length) {
+      tbody.innerHTML = `<tr><td colspan="2"><div class="empty-state"><div class="empty-icon">📭</div><h3>Kayıt yok</h3></div></td></tr>`;
+      return;
+    }
+    tbody.innerHTML = dataHistory.slice(0,20).map(row =>
+      `<tr>
+        <td style="font-size:0.8rem;color:var(--text-2)">${fmt(row.received_at)}</td>
+        <td class="payload-cell">${JSON.stringify(row.payload)}</td>
+      </tr>`
+    ).join('');
+  }
+
+  function detectFields() {
+    // Find numeric fields in payloads
+    const fields = new Set();
+    dataHistory.forEach(r => {
+      if (typeof r.payload === 'object') {
+        Object.entries(r.payload).forEach(([k,v]) => { if (typeof v === 'number') fields.add(k); });
+      }
+    });
+    const sel = document.getElementById('chart-field');
+    sel.innerHTML = fields.size
+      ? [...fields].map(f => `<option value="${f}">${f}</option>`).join('')
+      : `<option value="">Sayısal veri yok</option>`;
+    sel.addEventListener('change', () => renderChart(sel.value));
+  }
+
+  function renderChart(field) {
+    const canvas = document.getElementById('historyChart');
+    if (!canvas || !field) return;
+
+    const rows   = [...dataHistory].reverse();
+    const labels = rows.map(r => fmtShort(r.received_at));
+    const vals   = rows.map(r => (r.payload && typeof r.payload[field] === 'number') ? r.payload[field] : null);
+
+    const cfg = {
+      type: 'line',
+      data: {
+        labels,
+        datasets:[{
+          label: field,
+          data: vals,
+          borderColor: '#00d4ff', backgroundColor: 'rgba(0,212,255,0.08)',
+          borderWidth: 2, pointRadius: 3, pointBackgroundColor: '#00d4ff',
+          tension: 0.3, fill: true, spanGaps: true,
+        }]
+      },
+      options: {
+        responsive:true, maintainAspectRatio:false,
+        plugins:{
+          legend:{ labels:{color:'#8da5c0'} },
+          tooltip:{ backgroundColor:'#101e33', borderColor:'#1d3554', borderWidth:1, titleColor:'#e8f0fe', bodyColor:'#8da5c0' }
+        },
+        scales:{
+          x:{ grid:{color:'#1d3554'}, ticks:{color:'#8da5c0', maxTicksLimit:8} },
+          y:{ grid:{color:'#1d3554'}, ticks:{color:'#8da5c0'} }
+        }
+      }
+    };
+
+    if (historyChart) { historyChart.destroy(); }
+    historyChart = new Chart(canvas, cfg);
+  }
+
+  const fmt      = d => new Date(d).toLocaleString('tr-TR');
+  const fmtShort = d => new Date(d).toLocaleTimeString('tr-TR', {hour:'2-digit',minute:'2-digit'});
+
+  document.getElementById('reload-data')?.addEventListener('click', loadData);
+
+  loadDevice();
+  loadData();
+</script>
+</body>
+</html>

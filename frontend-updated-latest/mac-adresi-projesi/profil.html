@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Profilim - Mac Adresi Sistemi</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="profil.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-logo">
+      <a href="anasayfa.html">Mac Adresi Sistemi</a>
+    </div>
+    <ul class="navbar-menu">
+      <li><a href="anasayfa.html">Anasayfa</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="#" id="logout-link">Çıkış</a></li>
+    </ul>
+    <div class="navbar-toggle" id="mobile-menu"><i class="fas fa-bars"></i></div>
+  </nav>
+
+  <!-- Profil Kartı -->
+  <div class="profile-container fade-in">
+    <div class="profile-card">
+      <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Profil Fotoğrafı" class="profile-photo">
+
+      <h2><i class="fas fa-user-circle"></i> Profil Bilgileri</h2>
+      <p><strong>Ad Soyad:</strong> <span id="profile-name">Yükleniyor...</span></p>
+      <p><strong>E-posta:</strong> <span id="profile-email">-</span></p>
+      <p><strong>Telefon:</strong> <span id="profile-phone">+90 555 000 00 00</span></p>
+      <p><strong>Kayıt Tarihi:</strong> <span id="profile-register">01.01.2025</span></p>
+      <p><strong>Son Giriş:</strong> <span id="profile-login">-</span></p>
+
+      <div class="btn-group">
+        <button class="edit-btn" id="edit-btn"><i class="fas fa-pen"></i> Bilgi Düzenle</button>
+        <button class="edit-btn" id="change-pass-btn"><i class="fas fa-lock"></i> Şifre Değiştir</button>
+        <button class="edit-btn" id="upload-photo-btn"><i class="fas fa-image"></i> Fotoğraf Yükle</button>
+      </div>
+    </div>
+
+    <!-- Bilgi Düzenleme Alanı -->
+    <div id="edit-section" class="edit-box hidden">
+      <h3><i class="fas fa-user-edit"></i> Bilgi Düzenle</h3>
+      <input type="text" id="edit-name" placeholder="Yeni ad soyad">
+      <input type="email" id="edit-email" placeholder="Yeni e-posta">
+      <input type="tel" id="edit-phone" placeholder="Telefon numarası">
+      <button class="save-btn" id="save-info"><i class="fas fa-save"></i> Kaydet</button>
+    </div>
+
+    <!-- Şifre Değiştirme Alanı -->
+    <div id="password-section" class="edit-box hidden">
+      <h3><i class="fas fa-key"></i> Şifre Değiştir</h3>
+      <form id="chgPassForm">
+        <input type="password" id="cur" placeholder="Mevcut şifre" required>
+        <input type="password" id="new" placeholder="Yeni şifre" required minlength="6">
+        <input type="password" id="confirm-password" placeholder="Yeni şifre (tekrar)" required>
+        <button class="save-btn" type="submit"><i class="fas fa-check"></i> Değiştir</button>
+        <p id="chgMsg"></p>
+      </form>
+    </div>
+
+    <!-- Son İşlemler -->
+    <div class="activity-section">
+      <h3><i class="fas fa-history"></i> Son İşlemler</h3>
+      <ul id="activity-list" class="activity-list">
+        <!-- JS ile doldurulacak -->
+      </ul>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer fade-in">
+    <p>&copy; 2025 Mac Adresi Sistemi. Tüm hakları saklıdır.</p>
+  </footer>
+
+  <!-- JS -->
+  <script type="module" src="js/profil.js"></script>
+  <script type="module">
+    import { requireAuth, getRole, logout, fetchWithAuth } from './auth.js';
+    requireAuth();
+
+    console.log('role:', getRole());
+    document.getElementById('logout-link')?.addEventListener('click', logout);
+
+    // Şifre değiştirme formu
+    const f = document.getElementById('chgPassForm');
+    const m = document.getElementById('chgMsg');
+
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const curPass = document.getElementById('cur').value.trim();
+      const newPass = document.getElementById('new').value.trim();
+      const confirmPass = document.getElementById('confirm-password').value.trim();
+
+      if (newPass !== confirmPass) {
+        m.textContent = 'Yeni şifreler uyuşmuyor.';
+        m.style.color = '#c00';
+        return;
+      }
+
+      const res = await fetchWithAuth('/api/users/change-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ currentPassword: curPass, newPassword: newPass })
+      });
+
+      const r = await res.json().catch(() => ({}));
+      m.textContent = r.message || r.error || (res.ok ? 'Şifre güncellendi' : 'Hata oluştu');
+      m.style.color = res.ok ? '#41aa5a' : '#c00';
+
+      if (res.ok) f.reset();
+    });
+  </script>
+
+</body>
+</html>

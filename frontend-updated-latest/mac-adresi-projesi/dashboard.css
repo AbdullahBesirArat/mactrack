@@ -1,0 +1,312 @@
+@import url('https://fonts.googleapis.com/css?family=Montserrat:400,800');
+
+/* === Genel Ayarlar === */
+body {
+  margin: 0;
+  background: #f1f2f6;
+  font-family: 'Montserrat', sans-serif;
+  min-height: 100vh;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+body.dark-mode {
+  background: #1f1f2f;
+  color: #e5e7eb;
+}
+
+/* === Navbar === */
+/* === Navbar (Güncellenmiş) === */
+.navbar {
+  background: #1e293b;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 64px;
+  padding: 0 32px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.navbar-logo a {
+  color: white;
+  font-weight: bold;
+  font-size: 20px;
+  text-decoration: none;
+  transition: transform 0.3s ease;
+}
+.navbar-logo a:hover {
+  transform: scale(1.05);
+}
+
+.navbar-menu {
+  list-style: none;
+  display: flex;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar-menu li a {
+  color: white;
+  text-decoration: none;
+  font-size: 15px;
+  transition: color 0.3s ease;
+  position: relative;
+}
+.navbar-menu li a::after {
+  content: '';
+  display: block;
+  width: 0;
+  height: 2px;
+  background: #00cec9;
+  transition: width 0.3s;
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+}
+.navbar-menu li a:hover::after {
+  width: 100%;
+}
+
+.navbar-toggle {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: white;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .navbar-menu {
+    display: none;
+    flex-direction: column;
+    background: #1e293b;
+    position: absolute;
+    top: 64px;
+    right: 0;
+    width: 180px;
+    padding: 16px;
+  }
+
+  .navbar-menu.active {
+    display: flex;
+  }
+
+  .navbar-toggle {
+    display: block;
+  }
+}
+
+
+/* === Dashboard Ana Kutu === */
+.dashboard-container {
+  max-width: 1000px;
+  margin: 40px auto;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 6px 24px #212a3e16;
+  padding: 48px 40px;
+  text-align: center;
+  min-height: 70vh;
+  transition: background 0.3s;
+}
+body.dark-mode .dashboard-container {
+  background: #2e2e3e;
+}
+
+/* === Başlık === */
+.dashboard-header h2 {
+  font-size: 26px;
+  margin-bottom: 6px;
+}
+.dashboard-header p {
+  font-size: 15px;
+  color: #555;
+}
+body.dark-mode .dashboard-header p {
+  color: #ccc;
+}
+
+/* === Cihaz Kartları === */
+.device-stats {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 32px 0;
+}
+.card {
+  background: #e5e7eb;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px #39486711;
+  padding: 32px 20px;
+  min-width: 220px;
+  max-width: 270px;
+  text-align: center;
+  transition: transform 0.2s, background 0.3s;
+  position: relative;
+}
+.card h3 {
+  margin-top: 12px;
+  color: #212a3e;
+}
+.card p {
+  font-size: 13.5px;
+  margin: 8px 0;
+}
+.status-online {
+  color: #41aa5a;
+  font-weight: bold;
+}
+.status-offline {
+  color: #c00;
+  font-weight: bold;
+}
+body.dark-mode .card {
+  background: #3a3a4d;
+  color: #eee;
+}
+
+/* === Animasyon === */
+.bounce {
+  animation: bounce 1s ease;
+}
+.bounce.delay {
+  animation-delay: 0.2s;
+}
+@keyframes bounce {
+  0%   { transform: scale(0.95); opacity: 0.3; }
+  50%  { transform: scale(1.03); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+/* === Yenile Butonu === */
+#refresh-btn {
+  border-radius: 20px;
+  border: 1px solid #212a3e;
+  background-color: #212a3e;
+  color: #fff;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 10px 36px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  margin-top: 20px;
+}
+#refresh-btn:hover {
+  background: #394867;
+  border-color: #394867;
+}
+
+/* === İstatistik Kutusu === */
+.dashboard-extra {
+  margin-top: 40px;
+  background: #f3f4f6;
+  padding: 24px;
+  border-radius: 12px;
+  color: #212a3e;
+  box-shadow: 0 2px 8px #39486711;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.6;
+  transition: background 0.3s;
+}
+body.dark-mode .dashboard-extra {
+  background: #3a3a4a;
+  color: #e0e0e0;
+}
+
+/* === Grafik Alanı (Chart.js ile uyumlu) === */
+.dashboard-graph {
+  margin-top: 32px;
+  text-align: center;
+}
+.dashboard-graph canvas {
+  max-width: 100%;
+  margin-top: 12px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 6px #39486711;
+}
+body.dark-mode .dashboard-graph canvas {
+  background: #2d2d3a;
+}
+
+/* === Bilgi Notu === */
+.dashboard-note {
+  background: #fff5e0;
+  color: #212a3e;
+  margin-top: 32px;
+  padding: 20px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  box-shadow: 0 2px 10px #212a3e14;
+  transition: background 0.3s;
+}
+body.dark-mode .dashboard-note {
+  background: #453c2c;
+  color: #f0e7d8;
+}
+
+/* === Fade Animasyon === */
+.fade-in {
+  animation: fadeIn 0.8s ease-in-out;
+}
+.fade-in-up {
+  animation: fadeInUp 0.8s ease-in-out;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* === Responsive === */
+@media (max-width: 768px) {
+  .dashboard-container {
+    padding: 24px 16px;
+  }
+
+  .device-stats {
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  #refresh-btn {
+    width: 100%;
+    padding: 14px 0;
+    margin-top: 24px;
+  }
+
+  .dashboard-extra,
+  .dashboard-note {
+    font-size: 13.5px;
+    padding: 18px;
+  }
+}
+/* Footer */
+.footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 12px;
+  font-size: 14px;
+  color: #64748b;
+  text-align: center;
+  margin-top: 40px;
+}
+
+body.dark-mode .footer {
+  color: #cbd5e1;
+}

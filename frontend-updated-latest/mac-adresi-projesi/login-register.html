@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Giriş — MACTrack</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700;800&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="login-register.css" />
+</head>
+<body>
+  <div class="auth-wrap">
+    <!-- Left panel: branding -->
+    <div class="auth-left">
+      <div class="auth-brand">
+        <div class="auth-logo">📡</div>
+        <div class="auth-brand-name">MAC<span>Track</span></div>
+        <div class="auth-brand-tagline">IoT Device Management System</div>
+      </div>
+      <div class="auth-features">
+        <div class="auth-feat"><span class="feat-icon">◈</span><span>Gerçek zamanlı cihaz izleme</span></div>
+        <div class="auth-feat"><span class="feat-icon">⊞</span><span>MQTT tabanlı otomatik MAC tespiti</span></div>
+        <div class="auth-feat"><span class="feat-icon">◉</span><span>Rol bazlı erişim yönetimi</span></div>
+        <div class="auth-feat"><span class="feat-icon">◈</span><span>CSV export &amp; istatistik grafikleri</span></div>
+      </div>
+      <div class="auth-grid-decoration"></div>
+    </div>
+
+    <!-- Right panel: form -->
+    <div class="auth-right">
+      <div class="auth-panel">
+        <!-- Tabs -->
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tab-login"  data-tab="login">Giriş Yap</button>
+          <button class="auth-tab"        id="tab-register" data-tab="register">Kayıt Ol</button>
+          <div class="tab-indicator" id="tab-indicator"></div>
+        </div>
+
+        <!-- Login Form -->
+        <div class="auth-form" id="form-login">
+          <p class="form-welcome">Hesabına hoş geldin.</p>
+          <div class="form-group">
+            <label class="form-label">E-posta</label>
+            <input class="form-input" type="email" id="login-email" placeholder="ornek@mail.com" autocomplete="email" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Şifre</label>
+            <div class="pw-wrap">
+              <input class="form-input" type="password" id="login-password" placeholder="••••••••" autocomplete="current-password" />
+              <button class="pw-toggle" type="button" data-target="login-password">👁</button>
+            </div>
+          </div>
+          <p class="form-msg" id="login-msg"></p>
+          <button class="btn-auth" id="login-btn">
+            <span class="btn-text">Giriş Yap</span>
+            <span class="btn-spinner spinner" style="display:none"></span>
+          </button>
+        </div>
+
+        <!-- Register Form -->
+        <div class="auth-form" id="form-register" style="display:none">
+          <p class="form-welcome">Yeni hesap oluştur.</p>
+          <div class="form-group">
+            <label class="form-label">Ad Soyad</label>
+            <input class="form-input" type="text" id="reg-name" placeholder="Adınız Soyadınız" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">E-posta</label>
+            <input class="form-input" type="email" id="reg-email" placeholder="ornek@mail.com" autocomplete="email" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Şifre</label>
+            <div class="pw-wrap">
+              <input class="form-input" type="password" id="reg-password" placeholder="Min. 6 karakter" autocomplete="new-password" />
+              <button class="pw-toggle" type="button" data-target="reg-password">👁</button>
+            </div>
+          </div>
+          <p class="form-msg" id="reg-msg"></p>
+          <button class="btn-auth" id="register-btn">
+            <span class="btn-text">Hesap Oluştur</span>
+            <span class="btn-spinner spinner" style="display:none"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="login-register.js"></script>
+</body>
+</html>

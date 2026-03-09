@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard — MACTrack</title>
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <script src="api-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div id="app">
+  <div id="main-content">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+        <span class="topbar-title">Dashboard</span>
+      </div>
+      <div class="topbar-right">
+        <!-- notifications injected here -->
+        <div class="user-chip" onclick="location.href='profil.html'">
+          <div class="user-avatar" id="top-avatar">U</div>
+          <span class="user-name" id="top-username">Kullanıcı</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="page">
+      <!-- Stats -->
+      <div class="stat-grid fade-up">
+        <div class="stat-card">
+          <div class="stat-icon">⊞</div>
+          <div class="stat-value" id="stat-total">—</div>
+          <div class="stat-label">Toplam Cihaz</div>
+        </div>
+        <div class="stat-card" style="--accent:#10d9a0">
+          <div class="stat-icon" style="background:rgba(16,217,160,0.1);border-color:rgba(16,217,160,0.3)">🟢</div>
+          <div class="stat-value" id="stat-online">—</div>
+          <div class="stat-label">Aktif Cihaz</div>
+        </div>
+        <div class="stat-card" style="--accent:#ff4060">
+          <div class="stat-icon" style="background:rgba(255,64,96,0.1);border-color:rgba(255,64,96,0.3)">🔴</div>
+          <div class="stat-value" id="stat-offline">—</div>
+          <div class="stat-label">Çevrimdışı</div>
+        </div>
+        <div class="stat-card" style="--accent:#818cf8">
+          <div class="stat-icon" style="background:rgba(129,140,248,0.1);border-color:rgba(129,140,248,0.3)">◈</div>
+          <div class="stat-value" id="stat-gw">—</div>
+          <div class="stat-label">Gateway Sayısı</div>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <!-- Recent devices -->
+        <div class="card fade-up fade-up-1">
+          <div class="card-title"><span class="dot"></span>Son Eklenen Cihazlar
+            <a href="cihaz-listele.html" class="btn btn-secondary btn-sm" style="margin-left:auto">Tümü →</a>
+          </div>
+          <div id="recent-devices">
+            <div class="loading-state"><div class="spinner"></div> Yükleniyor...</div>
+          </div>
+        </div>
+
+        <!-- Durum dağılımı chart -->
+        <div class="card fade-up fade-up-2">
+          <div class="card-title"><span class="dot"></span>Durum Dağılımı</div>
+          <div class="chart-wrap-donut">
+            <canvas id="statusChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Gateway chart -->
+        <div class="card chart-full fade-up fade-up-3">
+          <div class="card-title">
+            <span class="dot"></span>Gateway Başına Cihaz
+            <div style="margin-left:auto;display:flex;gap:8px">
+              <button class="btn btn-secondary btn-sm" id="refresh-btn">🔄 Yenile</button>
+              <a id="csv-link" href="#" class="btn btn-secondary btn-sm" target="_blank">📥 CSV</a>
+            </div>
+          </div>
+          <div class="chart-wrap-bar">
+            <canvas id="gatewayChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import { requireAuth } from './auth.js';
+  import { initSidebar, toggleSidebar } from './sidebar.js';
+  import { initNotifications } from './notifications.js';
+  import { initDashboard } from './dashboard.js';
+
+  requireAuth();
+  initSidebar();
+  initNotifications('.topbar-right');
+
+  window.toggleSidebar = toggleSidebar;
+
+  const u = localStorage.getItem('username') || 'U';
+  document.getElementById('top-username').textContent = u;
+  document.getElementById('top-avatar').textContent   = u.charAt(0).toUpperCase();
+
+  initDashboard();
+</script>
+</body>
+</html>
